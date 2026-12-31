@@ -2,6 +2,67 @@
 
 A futuristic, mobile-first, interactive personal GitHub welcome website featuring a dark glassmorphism UI, animated neural particles, a natural female AI voice introduction with a real-time sound-wave visualizer, and live GitHub REST API repository integration.
 
+<!-- GITDIAGRAM:START -->
+## 🏗️ Architecture
+
+```mermaid
+flowchart TD
+
+subgraph group_welcome_experience["Welcome experience"]
+  node_welcome_page["Welcome page<br/>[index.html]"]
+end
+
+subgraph group_site_interactions["Site interactions"]
+  node_portfolio_configuration["Portfolio configuration<br/>[config.js]"]
+  node_navigation_and_profile_presentation["Navigation and profile presentation<br/>[main.js]"]
+  node_particle_animation["Particle animation<br/>[particles.js]"]
+  node_typing_effect["Typing effect<br/>[typing.js]"]
+  node_voice_introduction["Voice introduction<br/>[voice.js]"]
+end
+
+subgraph group_github_explorer["GitHub explorer"]
+  node_github_repository_explorer["GitHub repository explorer<br/>[github.js]"]
+end
+
+node_visitor(("Visitor"))
+node_github_rest_api{{"GitHub REST API"}}
+
+node_visitor -->|"opens page"| node_welcome_page
+node_welcome_page -->|"loads configuration"| node_portfolio_configuration
+node_welcome_page -->|"loads site interactions"| node_navigation_and_profile_presentation
+node_welcome_page -->|"starts particles"| node_particle_animation
+node_welcome_page -->|"animates text"| node_typing_effect
+node_welcome_page -->|"initializes voice"| node_voice_introduction
+node_welcome_page -->|"starts repository explorer"| node_github_repository_explorer
+node_navigation_and_profile_presentation -->|"reads portfolio details"| node_portfolio_configuration
+node_voice_introduction -->|"reads voice script"| node_portfolio_configuration
+node_github_repository_explorer -->|"reads GitHub username"| node_portfolio_configuration
+node_github_repository_explorer -->|"fetches profile and repositories"| node_github_rest_api
+
+click node_welcome_page "https://github.com/AftabSheikh92/welcome/blob/main/index.html"
+click node_portfolio_configuration "https://github.com/AftabSheikh92/welcome/blob/main/js/config.js"
+click node_navigation_and_profile_presentation "https://github.com/AftabSheikh92/welcome/blob/main/js/main.js"
+click node_particle_animation "https://github.com/AftabSheikh92/welcome/blob/main/js/particles.js"
+click node_typing_effect "https://github.com/AftabSheikh92/welcome/blob/main/js/typing.js"
+click node_voice_introduction "https://github.com/AftabSheikh92/welcome/blob/main/js/voice.js"
+click node_github_repository_explorer "https://github.com/AftabSheikh92/welcome/blob/main/js/github.js"
+
+classDef toneNeutral fill:#f8fafc,stroke:#334155,stroke-width:1.5px,color:#0f172a
+classDef toneBlue fill:#dbeafe,stroke:#2563eb,stroke-width:1.5px,color:#172554
+classDef toneAmber fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f
+classDef toneMint fill:#dcfce7,stroke:#16a34a,stroke-width:1.5px,color:#14532d
+classDef toneRose fill:#ffe4e6,stroke:#e11d48,stroke-width:1.5px,color:#881337
+classDef toneIndigo fill:#e0e7ff,stroke:#4f46e5,stroke-width:1.5px,color:#312e81
+classDef toneTeal fill:#ccfbf1,stroke:#0f766e,stroke-width:1.5px,color:#134e4a
+class node_welcome_page toneBlue
+class node_portfolio_configuration,node_navigation_and_profile_presentation,node_particle_animation,node_typing_effect,node_voice_introduction toneAmber
+class node_github_repository_explorer,node_github_rest_api toneMint
+class node_visitor toneIndigo
+```
+
+[Open in GitDiagram](https://gitdiagram.com/AftabSheikh92/welcome)
+<!-- GITDIAGRAM:END -->
+
 ## Features
 
 - **Animated Welcome Screen**: Smooth fade-ins, animated gradient orbs, interactive particle network, typing effect, and glassmorphic cards.
